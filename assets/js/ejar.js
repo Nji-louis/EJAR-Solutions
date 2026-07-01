@@ -85,18 +85,66 @@
     });
   });
 
-  document.querySelectorAll("[data-lang-switch]").forEach(function (switcher) {
-    switcher.addEventListener("change", function () {
-      document.documentElement.lang = switcher.value;
-      localStorage.setItem("ejar-language", switcher.value);
-    });
-  });
+  function ensureLanguageControl() {
+    if (document.querySelector("[data-lang-switch]")) return;
 
-  var savedLanguage = localStorage.getItem("ejar-language");
-  if (savedLanguage) {
-    document.documentElement.lang = savedLanguage;
+    var wrapper = document.createElement("div");
+    wrapper.className = "language-floating";
+    wrapper.innerHTML = '<label for="ejar-language-switch">Language</label><select id="ejar-language-switch" data-lang-switch><option value="en">EN</option><option value="fr">FR</option></select>';
+    document.body.appendChild(wrapper);
+  }
+
+  function setTranslateCookie(language) {
+    var value = language === "fr" ? "/en/fr" : "/en/en";
+    var expires = "expires=Fri, 31 Dec 9999 23:59:59 GMT";
+    document.cookie = "googtrans=" + value + "; " + expires + "; path=/";
+    document.cookie = "googtrans=" + value + "; " + expires + "; path=/; domain=" + window.location.hostname;
+  }
+
+  function loadGoogleTranslate() {
+    if (document.querySelector("#google_translate_element")) return;
+
+    var container = document.createElement("div");
+    container.id = "google_translate_element";
+    container.setAttribute("aria-hidden", "true");
+    document.body.appendChild(container);
+
+    window.googleTranslateElementInit = function () {
+      if (!window.google || !window.google.translate) return;
+      new window.google.translate.TranslateElement({
+        pageLanguage: "en",
+        includedLanguages: "en,fr",
+        autoDisplay: false
+      }, "google_translate_element");
+    };
+
+    var script = document.createElement("script");
+    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    document.body.appendChild(script);
+  }
+
+  function syncLanguageControls(language) {
+    document.documentElement.lang = language;
     document.querySelectorAll("[data-lang-switch]").forEach(function (switcher) {
-      switcher.value = savedLanguage;
+      switcher.value = language;
     });
   }
+
+  ensureLanguageControl();
+
+  var savedLanguage = localStorage.getItem("ejar-language") || "en";
+  syncLanguageControls(savedLanguage);
+  setTranslateCookie(savedLanguage);
+  loadGoogleTranslate();
+
+  document.querySelectorAll("[data-lang-switch]").forEach(function (switcher) {
+    switcher.addEventListener("change", function () {
+      var language = switcher.value;
+      localStorage.setItem("ejar-language", language);
+      syncLanguageControls(language);
+      setTranslateCookie(language);
+      window.location.reload();
+    });
+  });
 })();

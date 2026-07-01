@@ -1811,6 +1811,33 @@ p {
   font-weight: 600;
 }
 
+.brand-logo {
+  display: flex !important;
+  align-items: center;
+  float: left;
+  width: 86px !important;
+  height: 80px;
+  line-height: 1 !important;
+}
+
+.brand-logo img {
+  width: 72px;
+  height: 72px;
+  display: block;
+  object-fit: contain;
+  border-radius: 3px;
+}
+
+.footer-logo {
+  width: 150px;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 18px;
+  background: #fff;
+  border-radius: 3px;
+  padding: 8px;
+}
+
 .background-header,
 .header-area {
   background-color: rgba(19, 32, 51, 0.98);
@@ -2820,6 +2847,17 @@ footer {
   color: var(--ejar-navy);
   font-weight: 800;
   background: transparent;
+}
+
+#google_translate_element,
+.goog-te-banner-frame,
+.goog-te-balloon-frame,
+.skiptranslate iframe {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
 }
 
 .map-placeholder {
