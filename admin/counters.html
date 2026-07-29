@@ -1,130 +1,276 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>Homepage Counters</title>
+    <title>Homepage Counters | EJAR Admin</title>
 
-<link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <style>
+
+        body{
+            background:#f5f7fa;
+        }
+
+        .sidebar{
+            position:fixed;
+            left:0;
+            top:0;
+            width:250px;
+            height:100vh;
+            background:#0b3d2e;
+            padding:20px;
+            color:white;
+            overflow-y:auto;
+        }
+
+        .sidebar h3{
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .sidebar a{
+            display:block;
+            color:white;
+            padding:10px;
+            text-decoration:none;
+            border-radius:6px;
+            margin-bottom:6px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active{
+            background:#146c43;
+        }
+
+        .main{
+            margin-left:270px;
+            padding:30px;
+        }
+
+    </style>
 
 </head>
 
-<body class="bg-light">
+<body>
 
-<div class="container mt-4">
+    <div class="sidebar">
 
-<h2>Homepage Counters</h2>
+        <h3>EJAR ADMIN</h3>
 
-<button class="btn btn-success mb-3"
-id="addCounter">
+        <a href="dashboard.html">
+            <i class="fa fa-chart-line"></i>
+            Dashboard
+        </a>
 
-Add Counter
+        <a href="homepage.html">
+            <i class="fa fa-home"></i>
+            Homepage
+        </a>
 
-</button>
+        <a href="about.html">
+            <i class="fa fa-info-circle"></i>
+            About
+        </a>
 
-<table class="table table-bordered">
+        <a href="counters.html" class="active">
+            <i class="fa fa-chart-bar"></i>
+            Counters
+        </a>
 
-<thead>
+        <a href="why_choose_us.html">
+            <i class="fa fa-star"></i>
+            Why Choose Us
+        </a>
 
-<tr>
+        <a href="partners.html">
+            <i class="fa fa-handshake"></i>
+            Partners
+        </a>
 
-<th>ID</th>
-<th>Number</th>
-<th>Title</th>
-<th>Status</th>
-<th>Actions</th>
+        <a href="services.html">
+            <i class="fa fa-briefcase"></i>
+            Services
+        </a>
 
-</tr>
+        <a href="gallery.html">
+            <i class="fa fa-images"></i>
+            Gallery
+        </a>
 
-</thead>
+        <a href="blogs.html">
+            <i class="fa fa-blog"></i>
+            Blogs
+        </a>
 
-<tbody id="counterTable">
+        <a href="testimonials.html">
+            <i class="fa fa-comments"></i>
+            Testimonials
+        </a>
 
-</tbody>
+        <a href="faqs.html">
+            <i class="fa fa-question-circle"></i>
+            FAQs
+        </a>
 
-</table>
+        <a href="messages.html">
+            <i class="fa fa-envelope"></i>
+            Messages
+        </a>
 
-</div>
+        <a href="users.html">
+            <i class="fa fa-users"></i>
+            Users
+        </a>
+
+        <a href="settings.html">
+            <i class="fa fa-cog"></i>
+            Settings
+        </a>
+
+        <a href="#" id="logoutBtn">
+            <i class="fa fa-sign-out-alt"></i>
+            Logout
+        </a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2>Homepage Counters</h2>
+
+            <button class="btn btn-success" id="addCounter">
+                <i class="fa fa-plus"></i>
+                Add Counter
+            </button>
+
+        </div>
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <table class="table table-bordered align-middle">
+
+                    <thead class="table-light">
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Number</th>
+                            <th>Title</th>
+                            <th>Icon</th>
+                            <th>Status</th>
+                            <th>Order</th>
+                            <th width="180">Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="counterTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
 
 
+    <!-- Counter Modal -->
 
-<div
-class="modal fade"
-id="counterModal">
+    <div class="modal fade" id="counterModal" tabindex="-1">
 
-<div class="modal-dialog">
+        <div class="modal-dialog">
 
-<div class="modal-content">
+            <div class="modal-content">
 
-<div class="modal-header">
+                <div class="modal-header">
+                    <h5 class="modal-title">Counter</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
 
-<h5>Counter</h5>
+                <div class="modal-body">
 
-</div>
+                    <form id="counterForm">
 
-<div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Number</label>
+                            <input type="text" id="number" class="form-control">
+                        </div>
 
-<input
-id="number"
-class="form-control mb-2"
-placeholder="Number">
+                        <div class="mb-3">
+                            <label class="form-label">Title</label>
+                            <input type="text" id="title" class="form-control">
+                        </div>
 
-<input
-id="title"
-class="form-control mb-2"
-placeholder="Title">
+                        <div class="mb-3">
+                            <label class="form-label">Icon (Font Awesome class)</label>
+                            <input type="text"
+                                   id="icon"
+                                   class="form-control"
+                                   placeholder="fa fa-users">
+                        </div>
 
-<input
-id="icon"
-class="form-control mb-2"
-placeholder="FontAwesome Icon">
+                        <div class="row">
 
-<input
-id="sort_order"
-type="number"
-class="form-control mb-2"
-placeholder="Sort Order">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sort Order</label>
+                                <input type="number"
+                                       id="sort_order"
+                                       class="form-control"
+                                       value="0">
+                            </div>
 
-<select
-id="status"
-class="form-control">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <select id="status" class="form-control">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
 
-<option value="active">Active</option>
-<option value="inactive">Inactive</option>
+                        </div>
 
-</select>
+                    </form>
 
-</div>
+                </div>
 
-<div class="modal-footer">
+                <div class="modal-footer">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                        Cancel
+                    </button>
 
-<button
-class="btn btn-primary"
-id="saveCounter">
+                    <button type="button"
+                            class="btn btn-primary"
+                            id="saveCounter">
+                        Save
+                    </button>
+                </div>
 
-Save
+            </div>
 
-</button>
+        </div>
 
-</div>
+    </div>
 
-</div>
 
-</div>
+    <script src="../vendor/bootstrap/js/bootstrap.min.js"></script>
 
-</div>
+    <script src="../assets/js/config.js"></script>
 
-<script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="../assets/js/api.js"></script>
 
-<script src="../assets/js/config.js"></script>
-
-<script src="../assets/js/api.js"></script>
-
-<script src="../assets/js/counter.js"></script>
+    <script src="../assets/js/counters.js"></script>
 
 </body>
-
 </html>

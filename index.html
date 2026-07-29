@@ -59,11 +59,11 @@
                   <nav class="main-nav" aria-label="Primary navigation">
                       <a href="index.html" class="logo brand-logo" aria-label="EJAR SOLUTIONS home"><img src="assets/images/ejar-logo.jpeg" alt="EJAR SOLUTIONS"></a>
                       <ul class="nav">
-                          <li class="scroll-to-section"><a href="#top" class="active">Home</a></li>
+                          <li class="scroll-to-section"><a href="#heroSlider" class="active">Home</a></li>
                           <li class="scroll-to-section"><a href="#services">Services</a></li>
-                          <li class="scroll-to-section"><a href="#about">About</a></li>
-                          <li class="scroll-to-section"><a href="#brands">Brands</a></li>
-                          <li class="scroll-to-section"><a href="#why-us">Why Choose Us</a></li>
+                          <li class="scroll-to-section"><a href="#aboutSection">About</a></li>
+                          <li class="scroll-to-section"><a href="#partnersSection">Brands</a></li>
+                          <li class="scroll-to-section"><a href="#whySection">Why Choose Us</a></li>
                           <li><a href="blog.html">Blog</a></li>
                           <li><a href="contact-us.html">Request Support</a></li>
                       </ul>
@@ -77,7 +77,7 @@
   </header>
 
   <main>
-    <div class="swiper-container" id="top">
+    <div id="heroSlider" class="main-banner header-text">
       <div class="swiper-wrapper">
         <div class="swiper-slide">
           <div class="slide-inner ejar-slide slide-business" style="background-image:url(assets/images/slide-01.jpg)">
@@ -113,7 +113,7 @@
                     <p>Professional domestic cleaning services and commercial cleaning support designed for homes, offices, properties, and managed facilities that need consistent standards.</p>
                     <div class="buttons">
                       <div class="green-button">
-                        <a href="#brands">View Our Brands</a>
+                        <a href="#partnersSection">View Our Brands</a>
                       </div>
                       <div class="orange-button">
                         <a href="contact-us.html">Book Cleaning</a>
@@ -152,7 +152,7 @@
       <div class="swiper-button-next swiper-button-white"></div>
       <div class="swiper-button-prev swiper-button-white"></div>
     </div>
-    
+
     <section class="trust-bar" aria-label="Trust indicators">
       <div class="container">
         <div class="row text-center">
@@ -184,7 +184,7 @@
       </div>
     </section>
 
-    <section class="corporate-stats" aria-labelledby="stats-title">
+    <div id="countersSection" class="counter-section corporate-stats" aria-labelledby="stats-title">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-4">
@@ -217,7 +217,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <section class="services" id="services" aria-labelledby="services-title">
       <div class="container">
@@ -316,7 +316,7 @@
       </div>
     </section>
 
-    <section class="about-us" id="about" aria-labelledby="about-title">
+    <section id="aboutSection" class="about-us" aria-labelledby="about-title">
       <div class="container">
         <div class="row">
           <div class="col-lg-6 offset-lg-3">
@@ -482,7 +482,7 @@
       </div>
     </section>
 
-    <section class="brand-section" id="brands" aria-labelledby="brands-title">
+    <div id="partnersSection" class="partners-section brand-section" aria-labelledby="brands-title">
       <div class="container">
         <div class="row">
           <div class="col-lg-8 offset-lg-2 text-center">
@@ -517,9 +517,9 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <section class="expertise-section" id="why-us" aria-labelledby="expertise-title">
+    <div id="whySection" class="why-choose-us expertise-section" aria-labelledby="expertise-title">
       <div class="container">
         <div class="row align-items-center">
           <div class="col-lg-5">
@@ -577,7 +577,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </div>
 
     <section class="calculator inquiry-section" id="contact-preview">
       <div class="container">
@@ -942,6 +942,7 @@
     <script src="assets/js/swiper.js"></script>
     <script src="assets/js/custom.js"></script>
     <script src="assets/js/ejar.js"></script>
+    <script src="assets/js/homepage-front.js"></script>
     <script>
       var interleaveOffset = 0.5;
 
@@ -984,7 +985,7 @@
         }
       };
 
-      var swiper = new Swiper(".swiper-container", swiperOptions);
+      var swiper = new Swiper("#heroSlider", swiperOptions);
     </script>
   </body>
 </html>
