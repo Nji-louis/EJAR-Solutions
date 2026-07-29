@@ -12,36 +12,137 @@
     message.textContent = text;
   }
 
+  
   document.querySelectorAll("[data-validate-form]").forEach(function (form) {
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      var requiredFields = form.querySelectorAll("[required]");
-      var valid = true;
 
-      requiredFields.forEach(function (field) {
-        if (!field.value.trim()) {
-          valid = false;
-          field.classList.add("field-error");
-        } else {
-          field.classList.remove("field-error");
-        }
+  form.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    var requiredFields = form.querySelectorAll("[required]");
+    var valid = true;
+
+    requiredFields.forEach(function (field) {
+
+      if (!field.value.trim()) {
+
+        valid = false;
+        field.classList.add("field-error");
+
+      } else {
+
+        field.classList.remove("field-error");
+
+      }
+
+    });
+
+    var honeypot = form.querySelector('[name="website"]');
+
+    if (honeypot && honeypot.value) {
+
+      showMessage(form, "error", "Your submission could not be processed.");
+      return;
+
+    }
+
+    if (!valid) {
+
+      showMessage(form, "error", "Please complete the required fields before submitting.");
+      return;
+
+    }
+
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerText = "Sending...";
+}
+
+    let data;
+
+if (form.classList.contains("newsletter-form")) {
+
+    data = {
+        email: form.querySelector('[name="email"]').value
+    };
+
+} else {
+
+    data = {
+
+        name: form.querySelector('[name="name"]')?.value || "",
+
+        phone: form.querySelector('[name="phone"]')?.value || "",
+
+        email: form.querySelector('[name="email"]')?.value || "",
+
+        subject:
+            form.querySelector('[name="service"]')?.value ||
+            form.querySelector('[name="subject"]')?.value ||
+            "",
+
+        message:
+            form.querySelector('[name="message"]')?.value || ""
+
+    };
+
+}
+
+    try {
+
+      let endpoint = "http://localhost:5000/api/messages";
+
+if (form.classList.contains("newsletter-form")) {
+    endpoint = "http://localhost:5000/api/newsletter";
+}
+
+const response = await fetch(endpoint, {
+
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+
       });
 
-      var honeypot = form.querySelector('[name="website"]');
-      if (honeypot && honeypot.value) {
-        showMessage(form, "error", "Your submission could not be processed.");
-        return;
+      const result = await response.json();
+
+      if (result.success) {
+
+        showMessage(form, "success", "Your inquiry has been sent successfully.");
+
+        form.reset();
+
+      } else {
+
+        showMessage(form, "error", "Failed to send your inquiry.");
+
       }
 
-      if (!valid) {
-        showMessage(form, "error", "Please complete the required fields before submitting.");
-        return;
-      }
+    } catch (error) {
 
-      showMessage(form, "success", form.getAttribute("data-success-message") || "Thank you. Your request has been received.");
-      form.reset();
-    });
+      console.error(error);
+
+      showMessage(form, "error", "Unable to connect to the server.");
+
+    }
+
+   if (submitBtn) {
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Send Inquiry";
+}
+
   });
+
+});
+
+
+
 
   document.querySelectorAll("[data-filter]").forEach(function (button) {
     button.addEventListener("click", function () {
@@ -148,3 +249,6 @@
     });
   });
 })();
+
+
+

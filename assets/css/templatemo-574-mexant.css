@@ -3057,3 +3057,69 @@ body {
     font-size: 30px;
   }
 }
+
+/* ===========================
+   FAQ
+=========================== */
+
+.faq-item{
+
+    border:1px solid #ddd;
+
+    border-radius:8px;
+
+    margin-bottom:15px;
+
+    overflow:hidden;
+
+    background:#fff;
+
+}
+
+.faq-question{
+
+    cursor:pointer;
+
+    padding:18px 20px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-weight:600;
+
+    background:#f8f9fa;
+
+    transition:.3s;
+
+}
+
+.faq-question:hover{
+
+    background:#e9ecef;
+
+}
+
+.faq-answer{
+
+    display:none;
+
+    padding:20px;
+
+    line-height:1.8;
+
+    border-top:1px solid #eee;
+
+}
+
+.faq-icon{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    color:#198754;
+
+}

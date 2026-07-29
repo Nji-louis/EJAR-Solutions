@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Homepage Counters</title>
+
+<link rel="stylesheet" href="../vendor/bootstrap/css/bootstrap.min.css">
+
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-4">
+
+<h2>Homepage Counters</h2>
+
+<button class="btn btn-success mb-3"
+id="addCounter">
+
+Add Counter
+
+</button>
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Number</th>
+<th>Title</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="counterTable">
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<div
+class="modal fade"
+id="counterModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+<div class="modal-header">
+
+<h5>Counter</h5>
+
+</div>
+
+<div class="modal-body">
+
+<input
+id="number"
+class="form-control mb-2"
+placeholder="Number">
+
+<input
+id="title"
+class="form-control mb-2"
+placeholder="Title">
+
+<input
+id="icon"
+class="form-control mb-2"
+placeholder="FontAwesome Icon">
+
+<input
+id="sort_order"
+type="number"
+class="form-control mb-2"
+placeholder="Sort Order">
+
+<select
+id="status"
+class="form-control">
+
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+
+</select>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-primary"
+id="saveCounter">
+
+Save
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/api.js"></script>
+
+<script src="../assets/js/counter.js"></script>
+
+</body>
+
+</html>

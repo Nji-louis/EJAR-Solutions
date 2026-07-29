@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>About CMS | EJAR Admin</title>
+
+<link href="../vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+body{
+background:#f5f7fa;
+}
+
+.sidebar{
+position:fixed;
+left:0;
+top:0;
+width:250px;
+height:100vh;
+background:#0b3d2e;
+padding:20px;
+color:white;
+}
+
+.sidebar h3{
+margin-bottom:40px;
+text-align:center;
+}
+
+.sidebar a{
+display:block;
+color:white;
+padding:12px;
+text-decoration:none;
+border-radius:6px;
+margin-bottom:8px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+background:#146c43;
+}
+
+.main{
+margin-left:270px;
+padding:30px;
+}
+
+.card{
+border:none;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+#aboutPreview{
+max-width:250px;
+margin-top:15px;
+display:none;
+border-radius:8px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h3>EJAR ADMIN</h3>
+
+<a href="dashboard.html">
+<i class="fa fa-chart-line"></i>
+Dashboard
+</a>
+
+<a href="homepage.html">
+<i class="fa fa-home"></i>
+Homepage
+</a>
+
+<a href="about.html" class="active">
+<i class="fa fa-info-circle"></i>
+About
+</a>
+
+<a href="services.html">
+<i class="fa fa-briefcase"></i>
+Services
+</a>
+
+<a href="messages.html">
+<i class="fa fa-envelope"></i>
+Messages
+</a>
+
+<a href="settings.html">
+<i class="fa fa-cog"></i>
+Settings
+</a>
+
+<a href="#" id="logoutBtn">
+<i class="fa fa-sign-out-alt"></i>
+Logout
+</a>
+
+</div>
+
+<div class="main">
+
+<div class="card">
+
+<div class="card-header">
+
+<h4>Homepage About Section</h4>
+
+</div>
+
+<div class="card-body">
+
+<form id="aboutForm">
+
+<div class="mb-3">
+<label>Heading</label>
+<input id="heading" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Subtitle</label>
+<input id="subtitle" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Description</label>
+<textarea id="description" class="form-control" rows="6"></textarea>
+</div>
+
+<div class="row">
+
+<div class="col">
+
+<label>Experience Years</label>
+
+<input id="experience_years" class="form-control">
+
+</div>
+
+<div class="col">
+
+<label>Button Text</label>
+
+<input id="button_text" class="form-control">
+
+</div>
+
+</div>
+
+<br>
+
+<div class="mb-3">
+
+<label>Button URL</label>
+
+<input id="button_url" class="form-control">
+
+</div>
+
+<div class="mb-3">
+
+<label>About Image</label>
+
+<input
+type="file"
+id="aboutImage"
+class="form-control"
+accept="image/*">
+
+<img
+id="aboutPreview">
+
+</div>
+
+<button
+type="button"
+id="saveAbout"
+class="btn btn-success">
+
+Save About Section
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="../vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+<script src="../assets/js/config.js"></script>
+
+<script src="../assets/js/api.js"></script>
+
+<script src="../assets/js/about.js"></script>
+
+</body>
+</html>
