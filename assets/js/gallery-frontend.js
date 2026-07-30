@@ -4,11 +4,7 @@ async function loadGallery() {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5000/api/gallery"
-        );
-
-        const gallery = await response.json();
+        const gallery = await Api.publicGet("/gallery");
 
         const container =
             document.getElementById("galleryContainer");
@@ -25,10 +21,10 @@ async function loadGallery() {
                 <figure class="gallery-card">
 
                     <button
-                        data-lightbox="http://localhost:5000${item.image}">
+                        data-lightbox="${API.assetUrl(item.image)}">
 
                         <img
-                            src="http://localhost:5000${item.image}"
+                            src="${API.assetUrl(item.image)}"
                             alt="${item.title}">
 
                     </button>

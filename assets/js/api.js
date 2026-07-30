@@ -4,6 +4,37 @@ const Api = {
         return localStorage.getItem("token");
     },
 
+    redirectToLogin() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+
+        if (!window.location.pathname.endsWith("/admin/login.html")) {
+            window.location.href = "login.html";
+        }
+    },
+
+    async parseResponse(response, protectedRequest = false) {
+        let data = {};
+
+        try {
+            data = await response.json();
+        } catch (error) {
+            data = {
+                success: false,
+                message: "Unexpected server response."
+            };
+        }
+
+        if (
+            protectedRequest &&
+            [400, 401, 403].includes(response.status)
+        ) {
+            this.redirectToLogin();
+        }
+
+        return data;
+    },
+
     async post(endpoint, data) {
 
         const response = await fetch(`${API.BASE_URL}${endpoint}`, {
@@ -19,7 +50,33 @@ const Api = {
 
         });
 
-        return await response.json();
+        return await this.parseResponse(response, true);
+
+    },
+
+    async publicGet(endpoint) {
+
+        const response = await fetch(`${API.BASE_URL}${endpoint}`);
+
+        return await this.parseResponse(response);
+
+    },
+
+    async publicPost(endpoint, data) {
+
+        const response = await fetch(`${API.BASE_URL}${endpoint}`, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        return await this.parseResponse(response);
 
     },
 
@@ -33,7 +90,7 @@ const Api = {
 
         });
 
-        return await response.json();
+        return await this.parseResponse(response, true);
 
     },
 
@@ -50,7 +107,7 @@ const Api = {
 
     });
 
-    return await response.json();
+    return await this.parseResponse(response, true);
 
 },
 
@@ -69,7 +126,7 @@ async put(endpoint, data) {
 
     });
 
-    return await response.json();
+    return await this.parseResponse(response, true);
 
 },
 
@@ -93,11 +150,9 @@ async upload(file) {
         }
     );
 
-    return await response.json();
+    return await this.parseResponse(response, true);
 
 }
 
 
 };
-
-

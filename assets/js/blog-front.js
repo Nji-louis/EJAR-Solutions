@@ -12,23 +12,30 @@ async function loadBlogs() {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5000/api/blogs"
-        );
-
-        const blogs = await response.json();
+        const blogs = await Api.publicGet("/blogs");
 
         const container =
             document.getElementById("blogContainer");
 
+        if (!container) return;
+
         container.innerHTML = "";
 
-        blogs
-            .filter(blog => blog.status === "published")
-            .forEach(blog => {
+        const publishedBlogs = blogs
+            .filter(blog => blog.status === "published");
 
-                const image =
-                    `http://localhost:5000${blog.image}`;
+        if (!publishedBlogs.length) {
+            container.innerHTML = `
+                <div class="col-lg-12">
+                    <p class="text-center">Articles are being prepared. Please check back soon.</p>
+                </div>
+            `;
+            return;
+        }
+
+        publishedBlogs.forEach(blog => {
+
+                const image = API.assetUrl(blog.image);
 
                 container.innerHTML += `
 
@@ -61,7 +68,7 @@ async function loadBlogs() {
 
                         <div class="green-button">
 
-                            <a href="blog/${blog.slug}.html">
+                            <a href="blog-detail.html?id=${blog.id}">
 
                                 Read More
 
@@ -82,6 +89,17 @@ async function loadBlogs() {
     catch (err) {
 
         console.error(err);
+
+        const container =
+            document.getElementById("blogContainer");
+
+        if (container) {
+            container.innerHTML = `
+                <div class="col-lg-12">
+                    <p class="text-center">Unable to load articles right now. Please try again later.</p>
+                </div>
+            `;
+        }
 
     }
 

@@ -12,11 +12,8 @@ async function loadFAQs() {
 
     try {
 
-        const response =
-            await fetch("http://localhost:5000/api/faqs");
-
         const faqs =
-            await response.json();
+            await Api.publicGet("/faqs");
 
         const container =
             document.getElementById("faqContainer");

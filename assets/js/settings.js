@@ -53,7 +53,7 @@ async function loadSettings() {
 
             document.getElementById("logoPreview").innerHTML = `
                 <img
-                    src="http://localhost:5000${settings.logo}"
+                    src="${API.assetUrl(settings.logo)}"
                     width="120"
                     class="img-thumbnail">
             `;

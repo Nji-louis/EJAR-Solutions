@@ -47,7 +47,7 @@ async function loadPartners(){
                 <td>
 
                     ${partner.logo
-                        ? `<img src="http://localhost:5000${partner.logo}"
+                        ? `<img src="${API.assetUrl(partner.logo)}"
                                  class="preview-image">`
                         : ""}
 
@@ -165,7 +165,7 @@ async function editPartner(id){
 
         if(partner.logo){
 
-            preview.src = `http://localhost:5000${partner.logo}`;
+            preview.src = API.assetUrl(partner.logo);
             preview.style.display = "block";
 
         }else{

@@ -46,7 +46,7 @@ async function loadServices() {
 
                 <td>
                     <img
-                        src="http://localhost:5000${service.image}"
+                        src="${API.assetUrl(service.image)}"
                         width="70"
                         height="50"
                         style="object-fit:cover;border-radius:6px;">

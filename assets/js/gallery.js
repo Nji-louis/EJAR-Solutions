@@ -40,7 +40,7 @@ async function loadGallery() {
 
                 <td>
     <img
-        src="http://localhost:5000${image.image}"
+        src="${API.assetUrl(image.image)}"
         width="80"
         height="60"
         style="object-fit:cover;border-radius:6px;">

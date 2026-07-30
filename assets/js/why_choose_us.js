@@ -49,7 +49,7 @@ async function loadFeatures(){
                 <td>
 
                     ${feature.image
-                        ? `<img src="http://localhost:5000${feature.image}"
+                        ? `<img src="${API.assetUrl(feature.image)}"
                                  class="preview-image">`
                         : ""}
 
@@ -173,7 +173,7 @@ async function editFeature(id){
 
         if(feature.image){
 
-            preview.src = `http://localhost:5000${feature.image}`;
+            preview.src = API.assetUrl(feature.image);
             preview.style.display = "block";
 
         }else{

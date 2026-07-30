@@ -125,20 +125,16 @@ async function uploadHeroImage() {
 
     try {
 
-        const formData = new FormData();
-
-        formData.append("image", file);
-
         const response =
-            await Api.upload("/upload", formData);
+            await Api.upload(file);
 
         document.getElementById("background_image").value =
-            response.url;
+            response.imageUrl;
 
         const preview =
             document.getElementById("heroPreview");
 
-        preview.src = response.url;
+        preview.src = API.assetUrl(response.imageUrl);
 
         preview.style.display = "block";
 
@@ -218,7 +214,7 @@ const preview = document.getElementById("heroPreview");
 
 if (hero.image) {
 
-    preview.src = "http://localhost:5000" + hero.image;
+    preview.src = API.assetUrl(hero.image);
 
     preview.style.display = "block";
 
@@ -256,7 +252,8 @@ async function saveHero() {
 
     try {
 
-        let image = "";
+        let image =
+            document.getElementById("background_image").value;
 
         // Keep old image when editing
         if (editingHero !== null) {
@@ -267,47 +264,6 @@ async function saveHero() {
             if (hero) {
                 image = hero.image;
             }
-
-        }
-
-        // Upload new image if selected
-  const fileInput = document.getElementById("background_image");
-
-if (!fileInput) {
-    console.error("background_image input not found.");
-    return;
-}
-
-if (fileInput.files && fileInput.files.length > 0) {
-
-            const formData = new FormData();
-
-            formData.append("image", fileInput.files[0]);
-
-            const token = localStorage.getItem("token");
-
-            const upload = await fetch(
-                `${API.BASE_URL}/uploads`,
-                {
-                    method: "POST",
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
-                    body: formData
-                }
-            );
-
-            const uploadResult = await upload.json();
-
-            if (!uploadResult.success) {
-
-                alert(uploadResult.message);
-
-                return;
-
-            }
-
-            image = uploadResult.imageUrl;
 
         }
 

@@ -12,23 +12,30 @@ async function loadServices() {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5000/api/services"
-        );
-
-        const services = await response.json();
+        const services = await Api.publicGet("/services");
 
         const container =
             document.getElementById("servicesContainer");
 
+        if (!container) return;
+
         container.innerHTML = "";
 
-        services
-            .filter(service => service.status === "active")
-            .forEach((service, index) => {
+        const activeServices = services
+            .filter(service => service.status === "active");
 
-                const image =
-                    `http://localhost:5000${service.image}`;
+        if (!activeServices.length) {
+            container.innerHTML = `
+                <div class="col-lg-12">
+                    <p class="text-center">Service information is being updated. Please contact EJAR SOLUTIONS for current support options.</p>
+                </div>
+            `;
+            return;
+        }
+
+        activeServices.forEach((service, index) => {
+
+                const image = API.assetUrl(service.image);
 
                 const layout = index % 2 === 0;
 
@@ -143,6 +150,17 @@ async function loadServices() {
     catch (error) {
 
         console.error(error);
+
+        const container =
+            document.getElementById("servicesContainer");
+
+        if (container) {
+            container.innerHTML = `
+                <div class="col-lg-12">
+                    <p class="text-center">Unable to load services right now. Please try again later or contact EJAR SOLUTIONS directly.</p>
+                </div>
+            `;
+        }
 
     }
 

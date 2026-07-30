@@ -10,11 +10,7 @@ async function loadTestimonials() {
 
     try {
 
-        const response = await fetch(
-            "http://localhost:5000/api/testimonials"
-        );
-
-        const testimonials = await response.json();
+        const testimonials = await Api.publicGet("/testimonials");
 
         const container =
             document.getElementById("testimonialsContainer");
@@ -26,8 +22,8 @@ async function loadTestimonials() {
             .forEach(item => {
 
                 const image = item.image
-                    ? `http://localhost:5000${item.image}`
-                    : "assets/images/default-avatar.png";
+                    ? API.assetUrl(item.image)
+                    : "assets/images/testimonials-01.jpg";
 
                 container.innerHTML += `
 

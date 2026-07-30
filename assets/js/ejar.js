@@ -55,6 +55,8 @@
 
     const submitBtn = form.querySelector('button[type="submit"]');
 
+    var originalButtonText = submitBtn ? submitBtn.innerText : "";
+
     if (submitBtn) {
     submitBtn.disabled = true;
     submitBtn.innerText = "Sending...";
@@ -84,7 +86,9 @@ if (form.classList.contains("newsletter-form")) {
             "",
 
         message:
-            form.querySelector('[name="message"]')?.value || ""
+            form.querySelector('[name="message"]')?.value ||
+            form.querySelector('[name="details"]')?.value ||
+            ""
 
     };
 
@@ -92,29 +96,21 @@ if (form.classList.contains("newsletter-form")) {
 
     try {
 
-      let endpoint = "http://localhost:5000/api/messages";
+      let endpoint = "/messages";
 
 if (form.classList.contains("newsletter-form")) {
-    endpoint = "http://localhost:5000/api/newsletter";
+    endpoint = "/newsletter";
 }
 
-const response = await fetch(endpoint, {
-
-        method: "POST",
-
-        headers: {
-          "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify(data)
-
-      });
-
-      const result = await response.json();
+      const result = await Api.publicPost(endpoint, data);
 
       if (result.success) {
 
-        showMessage(form, "success", "Your inquiry has been sent successfully.");
+        showMessage(
+          form,
+          "success",
+          form.dataset.successMessage || "Your inquiry has been sent successfully."
+        );
 
         form.reset();
 
@@ -134,7 +130,7 @@ const response = await fetch(endpoint, {
 
    if (submitBtn) {
     submitBtn.disabled = false;
-    submitBtn.innerText = "Send Inquiry";
+    submitBtn.innerText = originalButtonText;
 }
 
   });
@@ -162,14 +158,19 @@ const response = await fetch(endpoint, {
     });
   });
 
-  document.querySelectorAll("[data-lightbox]").forEach(function (trigger) {
-    trigger.addEventListener("click", function () {
-      var overlay = document.querySelector(".lightbox-overlay");
-      if (!overlay) return;
-      overlay.querySelector("img").src = trigger.getAttribute("data-lightbox");
-      overlay.querySelector("img").alt = trigger.querySelector("img") ? trigger.querySelector("img").alt : "EJAR SOLUTIONS gallery preview";
-      overlay.classList.add("active");
-    });
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-lightbox]");
+    if (!trigger) return;
+
+    event.preventDefault();
+
+    var overlay = document.querySelector(".lightbox-overlay");
+    if (!overlay) return;
+
+    var image = overlay.querySelector("img");
+    image.src = trigger.getAttribute("data-lightbox");
+    image.alt = trigger.querySelector("img") ? trigger.querySelector("img").alt : "EJAR SOLUTIONS gallery preview";
+    overlay.classList.add("active");
   });
 
   document.querySelectorAll("[data-lightbox-close]").forEach(function (close) {
@@ -249,6 +250,4 @@ const response = await fetch(endpoint, {
     });
   });
 })();
-
-
 

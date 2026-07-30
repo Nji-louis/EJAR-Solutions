@@ -1,69 +1,75 @@
-const API_BASE = 'http://localhost:5000/api/homepage/public';
-
 // ========================================
 // LOAD HERO
 // ========================================
+
+function hasContent(value) {
+    return value !== undefined && value !== null && String(value).trim() !== "";
+}
 
 async function loadHero(){
 
     try{
 
-        const res = await fetch(`${API_BASE}/hero`);
-        const slides = await res.json();
+        const slides = await Api.publicGet("/homepage/public/hero");
 
-        const container =
-            document.getElementById('heroSlider');
+        if (!Array.isArray(slides) || !slides.length) return;
 
-        if(!container) return;
+        const existingSlides =
+            document.querySelectorAll("#heroSlider .swiper-slide");
 
-        container.innerHTML = slides.map(slide => `
+        if (!existingSlides.length) return;
 
-            <div class="item"
-                 style="background-image:url('http://localhost:5000${slide.image}')">
+        slides.slice(0, existingSlides.length).forEach((slide, index) => {
 
-                <div class="container">
+            const slideEl = existingSlides[index];
+            const inner = slideEl.querySelector(".slide-inner");
+            const heading = slideEl.querySelector("h1, h2");
+            const subtitle = slideEl.querySelector("h6");
+            const text = slideEl.querySelector("p");
+            const buttons = slideEl.querySelector(".buttons");
 
-                    <div class="row">
+            if (inner && hasContent(slide.image)) {
+                inner.style.backgroundImage =
+                    `url('${API.assetUrl(slide.image)}')`;
+            }
 
-                        <div class="col-lg-8">
+            if (subtitle && hasContent(slide.subtitle)) {
+                subtitle.textContent = slide.subtitle;
+            }
 
-                            <div class="header-text">
+            if (heading && hasContent(slide.title)) {
+                heading.textContent = slide.title;
+            }
 
-                                <h6>${slide.subtitle || ''}</h6>
+            if (text && hasContent(slide.description)) {
+                text.textContent = slide.description;
+            }
 
-                                <h2>${slide.title || ''}</h2>
+            if (buttons) {
+                const buttonHtml = [];
 
-                                <p>${slide.description || ''}</p>
-
-                                <div class="buttons">
-
-                                    ${slide.button1_text
-                                        ? `<a href="${slide.button1_url || '#'}"
-                                              class="btn btn-success me-2">
-                                              ${slide.button1_text}
-                                           </a>`
-                                        : ''}
-
-                                    ${slide.button2_text
-                                        ? `<a href="${slide.button2_url || '#'}"
-                                              class="btn btn-outline-light">
-                                              ${slide.button2_text}
-                                           </a>`
-                                        : ''}
-
-                                </div>
-
-                            </div>
-
+                if (hasContent(slide.button1_text)) {
+                    buttonHtml.push(`
+                        <div class="green-button">
+                            <a href="${slide.button1_url || '#'}">${slide.button1_text}</a>
                         </div>
+                    `);
+                }
 
-                    </div>
+                if (hasContent(slide.button2_text)) {
+                    buttonHtml.push(`
+                        <div class="orange-button">
+                            <a href="${slide.button2_url || '#'}">${slide.button2_text}</a>
+                        </div>
+                    `);
+                }
 
-                </div>
+                if (buttonHtml.length) {
+                    buttons.innerHTML = buttonHtml.join("");
+                }
+            }
 
-            </div>
-
-        `).join('');
+        });
 
     }
 
@@ -83,13 +89,12 @@ async function loadAbout(){
 
     try{
 
-        const res = await fetch(`${API_BASE}/about`);
-        const about = await res.json();
+        const about = await Api.publicGet("/homepage/public/about");
 
         const section =
             document.getElementById('aboutSection');
 
-        if(!section) return;
+        if(!section || !hasContent(about.heading)) return;
 
         section.innerHTML = `
 
@@ -99,8 +104,11 @@ async function loadAbout(){
 
                 <div class="col-lg-6">
 
-                    <img src="http://localhost:5000${about.image || ''}"
-                         class="img-fluid rounded">
+                    ${hasContent(about.image)
+                        ? `<img src="${API.assetUrl(about.image)}"
+                                class="img-fluid rounded"
+                                alt="${about.heading || 'EJAR SOLUTIONS'}">`
+                        : ''}
 
                 </div>
 
@@ -149,13 +157,12 @@ async function loadCounters(){
 
     try{
 
-        const res = await fetch(`${API_BASE}/counters`);
-        const counters = await res.json();
+        const counters = await Api.publicGet("/homepage/public/counters");
 
         const section =
             document.getElementById('countersSection');
 
-        if(!section) return;
+        if(!section || !Array.isArray(counters) || !counters.length) return;
 
         section.innerHTML = `
 
@@ -199,13 +206,12 @@ async function loadWhy(){
 
     try{
 
-        const res = await fetch(`${API_BASE}/why`);
-        const items = await res.json();
+        const items = await Api.publicGet("/homepage/public/why");
 
         const section =
             document.getElementById('whySection');
 
-        if(!section) return;
+        if(!section || !Array.isArray(items) || !items.length) return;
 
         section.innerHTML = `
 
@@ -226,7 +232,7 @@ async function loadWhy(){
                         <div class="card h-100 shadow-sm border-0">
 
                             ${item.image
-                                ? `<img src="http://localhost:5000${item.image}"
+                                ? `<img src="${API.assetUrl(item.image)}"
                                        class="card-img-top">`
                                 : ''}
 
@@ -268,13 +274,12 @@ async function loadPartners(){
 
     try{
 
-        const res = await fetch(`${API_BASE}/partners`);
-        const partners = await res.json();
+        const partners = await Api.publicGet("/homepage/public/partners");
 
         const section =
             document.getElementById('partnersSection');
 
-        if(!section) return;
+        if(!section || !Array.isArray(partners) || !partners.length) return;
 
         section.innerHTML = `
 
@@ -292,7 +297,7 @@ async function loadPartners(){
                             ? `<a href="${partner.website}" target="_blank">`
                             : ''}
 
-                        <img src="http://localhost:5000${partner.logo}"
+                        <img src="${API.assetUrl(partner.logo)}"
                              class="img-fluid"
                              alt="${partner.name}">
 

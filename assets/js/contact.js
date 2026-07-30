@@ -46,7 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         try {
 
-            const result = await Api.post("/messages", data);
+            const result = await Api.publicPost("/messages", data);
 
             if (result.success) {
 

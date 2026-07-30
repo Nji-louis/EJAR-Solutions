@@ -1,18 +1,10 @@
 document.addEventListener("DOMContentLoaded", async () => {
 
-    const token = localStorage.getItem("token");
-
-    if (!token) {
-
-        window.location.href = "login.html";
-
-        return;
-
-    }
-
     const user = JSON.parse(localStorage.getItem("user"));
 
-    document.getElementById("adminName").innerText = user.name;
+    if (user) {
+        document.getElementById("adminName").innerText = user.name;
+    }
 
     try {
 
@@ -23,21 +15,14 @@ document.addEventListener("DOMContentLoaded", async () => {
     return;
 }
 
-document.getElementById("totalUsers").innerText =
-    data.stats.totalUsers;
-
-document.getElementById("totalMessages").innerText =
-    data.stats.totalMessages;
-
-document.getElementById("newMessages").innerText =
-    data.stats.newMessages;
-    
+        document.getElementById("totalUsers").innerText =
+            data.stats.totalUsers;
 
         document.getElementById("totalMessages").innerText =
             data.stats.totalMessages;
 
-       document.getElementById("newMessages").innerText =
-    data.stats.newMessages;
+        document.getElementById("newMessages").innerText =
+            data.stats.newMessages;
 
         const table =
             document.getElementById("recentMessages");
